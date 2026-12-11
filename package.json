@@ -35,6 +35,14 @@
     "csp"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/maheshmthorat/xss-canary#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maheshmthorat/xss-canary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maheshmthorat/xss-canary/issues"
+  },
   "engines": {
     "node": ">=18"
   },
