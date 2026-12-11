@@ -1,6 +1,6 @@
 {
   "name": "xss-canary",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Client-side runtime security tripwire: decoy DOM nodes, fake storage credentials and trapped window globals that beacon forensic stack traces when scraped by XSS payloads or rogue extensions.",
   "type": "module",
   "main": "./dist/index.cjs",
