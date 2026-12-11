@@ -1,10 +1,17 @@
 # xss-canary
 
+[![npm](https://img.shields.io/npm/v/xss-canary)](https://www.npmjs.com/package/xss-canary) [![bundle](https://img.shields.io/bundlephobia/minzip/xss-canary)](https://bundlephobia.com/package/xss-canary) [![license](https://img.shields.io/npm/l/xss-canary)](https://github.com/maheshmthorat/xss-canary/blob/main/LICENSE)
+
+Catch XSS payloads and rogue extensions touching decoys they should never reach.
+
 A zero-dependency, client-side **runtime security tripwire**. It plants realistic honey-tokens — fake `window` globals, decoy `localStorage`/`sessionStorage` credentials, and invisible DOM inputs/links — that legitimate application code never touches. The moment anything reads, enumerates, or mutates a decoy, `xss-canary` silently fires a forensic beacon with the offender's stack trace, script/extension origin, and the canary token (so you can correlate it later if the fake credential is replayed against your API).
 
 Targets what CSP/WAF miss: DOM-based XSS and rogue browser extensions scraping tokens, enumerating globals, or harvesting hidden form fields after page load.
 
-**Size:** 2,958 bytes minified + gzipped · `sideEffects: false` · no runtime dependencies · SSR-safe no-op on the server.
+- **Three tripwire layers:** fake `window` globals, seeded `localStorage`/`sessionStorage` credentials, inert decoy DOM nodes
+- **Forensic beacons:** cleaned stack trace + script/extension origin per alert, deduped and rate-limited, silent on failure
+- **Clean teardown:** `destroy()` restores prototypes, globals, storage and DOM exactly; SSR-safe no-op on the server
+- **Zero dependencies.** 2,958 bytes minified + gzipped, `sideEffects: false`, ESM + CJS with types.
 
 ## Install
 
@@ -203,12 +210,13 @@ silent: failures are swallowed, never thrown into your page.
 
 ## Development
 
-```bash
+```sh
 npm install
-npm run build    # tsup -> dist/index.js (ESM), dist/index.cjs (CJS), .d.ts
-npm test         # node:test + jsdom (Node >= 22.18)
-npm run typecheck
+npm test        # node:test + jsdom suite (43 tests)
+npm run build   # tsup -> dist/index.js (ESM), dist/index.cjs (CJS), .d.ts
 ```
+
+Tests use the built-in `node:test` runner and run TypeScript directly, which needs Node.js 22.18 or later.
 
 ### Publishing (maintainers)
 
